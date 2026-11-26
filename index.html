@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dukaan Agent — a WhatsApp-style agent for a small kirana shop</title>
+<meta name="description" content="A customer message in Hinglish becomes a confirmed order, without the shop owner touching the phone. Live demo on a real 135-item kirana catalogue.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="signboard">
+  <div class="sign-inner">
+    <div class="sign-name">Sharma General Store <span class="sign-area">· Shastri Nagar, Meerut</span></div>
+    <div class="sign-tag">Dukaan Agent — the shop's own order-taker</div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HERO: problem -> solution -> outcome + live chat ============ -->
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>A customer asks. The agent books the order. The owner just packs it.</h1>
+
+      <div class="ledger">
+        <div class="ledger-row reveal">
+          <div class="ledger-no">1</div>
+          <div>
+            <h2>The problem</h2>
+            <p>A kirana owner gets WhatsApp messages all day — <em>"2 kg atta hai kya?"</em>,
+            <em>"kal subah doodh book kar do"</em> — while he is weighing, packing and billing at the
+            counter. Messages wait for an hour. Some customers simply walk to the next shop.</p>
+          </div>
+        </div>
+        <div class="ledger-row reveal">
+          <div class="ledger-no">2</div>
+          <div>
+            <h2>What Dukaan Agent does</h2>
+            <p>It reads each message, finds the item in the shop's own catalogue, checks the stock
+            that is actually on the shelf, and books the order. If something is finished, it says so
+            and offers the closest thing the shop does have.</p>
+          </div>
+        </div>
+        <div class="ledger-row reveal">
+          <div class="ledger-no">3</div>
+          <div>
+            <h2>The outcome</h2>
+            <p>A question becomes a confirmed order in under a minute. The owner opens one list —
+            today's orders, with totals — and packs. He never had to touch the phone.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="honest-note"><strong>What runs where:</strong> the search and the booking on this
+      page run in your browser, on the shop's catalogue file (135 items). There is no server and no
+      model call behind this demo. The same catalogue also feeds a Superlinked pipeline
+      (<em>superlinked_pipeline.py</em>, in the repo) that embeds every item into a vector index for
+      the production version — that script runs offline in Python; it does not run on this page.</p>
+    </div>
+
+    <div class="chat-panel" id="chatPanel">
+      <div class="chat-head">
+        <div class="chat-avatar">DA</div>
+        <div>
+          <div class="chat-title">Dukaan Agent</div>
+          <div class="chat-sub">Sharma General Store · replies at once</div>
+        </div>
+        <div class="chat-live">LIVE DEMO</div>
+      </div>
+      <div class="chat-log" id="chatLog" aria-live="polite"></div>
+      <div class="chat-chips">
+        <button class="chip" data-q="2 kg atta hai kya?">2 kg atta hai kya?</button>
+        <button class="chip" data-q="kal subah 5 litre doodh book kar do">kal subah 5 litre doodh book kar do</button>
+        <button class="chip" data-q="sabse sasta chawal kaun sa hai?">sabse sasta chawal kaun sa hai?</button>
+      </div>
+      <form class="chat-form" id="chatForm">
+        <input id="chatInput" type="text" autocomplete="off"
+          placeholder="Type like a customer… e.g. 1 kg chini chahiye">
+        <button id="chatSend" type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ 3D SHELF ============ -->
+  <section class="shelf-section reveal">
+    <div class="section-head">
+      <h2>The shop shelf, live from the same catalogue</h2>
+      <p>Every box below is one item from <em>catalogue.json</em> — the same file the agent searches.
+      A tall green box means plenty in stock. Amber means it is running low. A short red stub means
+      it is finished. Click any box to see the item. Book it in the chat above and watch its box shrink.</p>
+    </div>
+    <div class="shelf-grid">
+      <div class="shelf-wrap" id="shelfWrap">
+        <canvas id="shelfCanvas"></canvas>
+        <div class="shelf-legend">
+          <span><i class="dot ok"></i> In stock</span>
+          <span><i class="dot low"></i> Low (5 or less)</span>
+          <span><i class="dot out"></i> Finished</span>
+        </div>
+      </div>
+      <aside class="product-card" id="productCard">
+        <div class="pc-empty" id="pcEmpty">Click a box on the shelf to see the item here.</div>
+        <div class="pc-body" id="pcBody" hidden>
+          <div class="pc-cat" id="pcCat"></div>
+          <h3 id="pcName"></h3>
+          <div class="pc-hindi" id="pcHindi"></div>
+          <div class="pc-row"><span>Price</span><strong id="pcPrice"></strong></div>
+          <div class="pc-row"><span>On the shelf</span><strong id="pcStock"></strong></div>
+          <button class="pc-ask" id="pcAsk">Ask the agent about this</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ OWNER ORDERS + BENCH ============ -->
+  <section class="lower-grid">
+    <div class="orders-panel reveal">
+      <div class="section-head">
+        <h2>Owner's list — today's orders</h2>
+        <p>Every order the agent books lands here, with the total. This is the only screen the
+        owner needs to open. Orders are saved in this browser only.</p>
+      </div>
+      <div id="ordersEmpty" class="orders-empty">No orders yet. Book one in the chat above — try
+        <em>"1 kg chini chahiye"</em>.</div>
+      <ul class="orders-list" id="ordersList"></ul>
+      <div class="orders-foot">
+        <div class="orders-total">Day total: <strong id="ordersTotal">₹0</strong></div>
+        <button class="orders-clear" id="ordersClear">Clear the list</button>
+      </div>
+    </div>
+
+    <div class="bench-panel reveal">
+      <div class="section-head">
+        <h2>DukaanBench-20</h2>
+        <p>Twenty scripted customer conversations — price questions, stock questions, bookings,
+        a cheapest-item question, an item the shop does not sell, and two two-step chats.
+        Each case runs on a fresh copy of the catalogue and is checked against the expected
+        outcome: right item, right quantity, right total.</p>
+      </div>
+      <div class="bench-top">
+        <div class="bench-score" id="benchScore">— / 20</div>
+        <button class="bench-run" id="benchRun">Run DukaanBench-20</button>
+      </div>
+      <div class="bench-scroll">
+        <table class="bench-table">
+          <thead><tr><th>#</th><th>Case</th><th>Customer says</th><th>Result</th></tr></thead>
+          <tbody id="benchBody">
+            <tr><td colspan="4" class="bench-wait">Press the button — the bench runs here, in your browser, on the same code as the chat.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="bench-note">The same bench runs in Node in the test suite; its last full output is
+      saved in <em>bench/RESULTS.md</em> in the repo.</p>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="how reveal">
+    <h2>How it works, in plain words</h2>
+    <div class="how-grid">
+      <div class="how-card">
+        <h3>1 · It understands the message</h3>
+        <p>Customers write the way they talk — Hindi and English mixed, spellings all over the
+        place. The agent pulls out the item, the quantity and the unit ("500 ml", "ek kilo",
+        "do packet") and maps words like <em>doodh</em>, <em>chawal</em> and <em>sarso tel</em> to
+        the right shelf.</p>
+      </div>
+      <div class="how-card">
+        <h3>2 · It searches the shop's catalogue</h3>
+        <p>Each item is turned into a small term vector from its English name, Hindi name and the
+        words customers actually use. The message is matched against those vectors by cosine
+        similarity. In the production version, the Superlinked pipeline in this repo does the same
+        job with embeddings and a vector index.</p>
+      </div>
+      <div class="how-card">
+        <h3>3 · It books, or it says no honestly</h3>
+        <p>If the stock covers the order, it books it and the shelf count drops. If the item is
+        finished, it says so and offers the closest in-stock alternative. If the shop does not sell
+        the item at all, it says that too — it never invents a product or a price.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><strong>Dukaan Agent</strong> — built for Infer-a-Thon (Geek Room × Superlinked), Track 1:
+  Agentic Businesses in India. Demo shop: Sharma General Store, Meerut — a made-up shop, with
+  prices a real Meerut kirana would recognise. Catalogue: 135 items, one file, three readers —
+  the chat agent, DukaanBench-20 and the 3D shelf.</p>
+</footer>
+
+<script src="js/agent.js"></script>
+<script src="js/bench.js"></script>
+<script src="js/app.js"></script>
+<script type="module" src="js/scene.js"></script>
+</body>
+</html>

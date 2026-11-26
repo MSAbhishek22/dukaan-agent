@@ -1,0 +1,1845 @@
+{
+ "shop": {
+  "name": "Sharma General Store",
+  "area": "Shastri Nagar, Meerut",
+  "owner": "Ramesh Sharma"
+ },
+ "generated": "2026-11-26",
+ "count": 135,
+ "items": [
+  {
+   "id": "atta-loose-per-kg",
+   "name": "Atta (loose, per kg)",
+   "hindi": "आटा",
+   "aliases": [
+    "atta",
+    "aata",
+    "gehun atta",
+    "flour",
+    "wheat flour"
+   ],
+   "category": "Atta, Rice & Grains",
+   "price": 42,
+   "unit": "kg",
+   "stock": 160
+  },
+  {
+   "id": "aashirvaad-atta-10-kg",
+   "name": "Aashirvaad Atta 10 kg",
+   "hindi": "आशीर्वाद आटा",
+   "aliases": [
+    "aashirvaad",
+    "atta packet",
+    "atta bag"
+   ],
+   "category": "Atta, Rice & Grains",
+   "price": 445,
+   "unit": "bag",
+   "stock": 14
+  },
+  {
+   "id": "fortune-atta-5-kg",
+   "name": "Fortune Atta 5 kg",
+   "hindi": "फॉर्च्यून आटा",
+   "aliases": [
+    "fortune atta",
+    "atta packet"
+   ],
+   "category": "Atta, Rice & Grains",
+   "price": 228,
+   "unit": "bag",
+   "stock": 18
+  },
+  {
+   "id": "maida-loose-per-kg",
+   "name": "Maida (loose, per kg)",
+   "hindi": "मैदा",
+   "aliases": [
+    "maida",
+    "refined flour"
+   ],
+   "category": "Atta, Rice & Grains",
+   "price": 38,
+   "unit": "kg",
+   "stock": 60
+  },
+  {
+   "id": "besan-loose-per-kg",
+   "name": "Besan (loose, per kg)",
+   "hindi": "बेसन",
+   "aliases": [
+    "besan",
+    "gram flour",
+    "chana atta"
+   ],
+   "category": "Atta, Rice & Grains",
+   "price": 62,
+   "unit": "kg",
+   "stock": 55
+  },
+  {
+   "id": "suji-rava-per-kg",
+   "name": "Suji / Rava (per kg)",
+   "hindi": "सूजी",
+   "aliases": [
+    "suji",
+    "sooji",
+    "rava",
+    "semolina"
+   ],
+   "category": "Atta, Rice & Grains",
+   "price": 48,
+   "unit": "kg",
+   "stock": 40
+  },
+  {
+   "id": "basmati-rice-loose-per-kg",
+   "name": "Basmati Rice (loose, per kg)",
+   "hindi": "बासमती चावल",
+   "aliases": [
+    "chawal",
+    "rice",
+    "basmati",
+    "chaawal"
+   ],
+   "category": "Atta, Rice & Grains",
+   "price": 88,
+   "unit": "kg",
+   "stock": 140
+  },
+  {
+   "id": "india-gate-basmati-5-kg",
+   "name": "India Gate Basmati 5 kg",
+   "hindi": "इंडिया गेट चावल",
+   "aliases": [
+    "india gate",
+    "basmati packet",
+    "rice bag"
+   ],
+   "category": "Atta, Rice & Grains",
+   "price": 549,
+   "unit": "bag",
+   "stock": 9
+  },
+  {
+   "id": "sona-masoori-rice-per-kg",
+   "name": "Sona Masoori Rice (per kg)",
+   "hindi": "सोना मसूरी चावल",
+   "aliases": [
+    "sona masoori",
+    "chawal",
+    "rice"
+   ],
+   "category": "Atta, Rice & Grains",
+   "price": 62,
+   "unit": "kg",
+   "stock": 90
+  },
+  {
+   "id": "poha-per-kg",
+   "name": "Poha (per kg)",
+   "hindi": "पोहा",
+   "aliases": [
+    "poha",
+    "chivda",
+    "flattened rice"
+   ],
+   "category": "Atta, Rice & Grains",
+   "price": 52,
+   "unit": "kg",
+   "stock": 35
+  },
+  {
+   "id": "dalia-per-kg",
+   "name": "Dalia (per kg)",
+   "hindi": "दलिया",
+   "aliases": [
+    "dalia",
+    "broken wheat"
+   ],
+   "category": "Atta, Rice & Grains",
+   "price": 46,
+   "unit": "kg",
+   "stock": 30
+  },
+  {
+   "id": "brown-rice-per-kg",
+   "name": "Brown Rice (per kg)",
+   "hindi": "ब्राउन राइस",
+   "aliases": [
+    "brown rice",
+    "bhura chawal"
+   ],
+   "category": "Atta, Rice & Grains",
+   "price": 95,
+   "unit": "kg",
+   "stock": 0
+  },
+  {
+   "id": "oats-1-kg",
+   "name": "Oats 1 kg",
+   "hindi": "ओट्स",
+   "aliases": [
+    "oats",
+    "jai"
+   ],
+   "category": "Atta, Rice & Grains",
+   "price": 175,
+   "unit": "pack",
+   "stock": 12
+  },
+  {
+   "id": "cornflakes-475-g",
+   "name": "Cornflakes 475 g",
+   "hindi": "कॉर्नफ्लेक्स",
+   "aliases": [
+    "cornflakes",
+    "kelloggs"
+   ],
+   "category": "Atta, Rice & Grains",
+   "price": 185,
+   "unit": "pack",
+   "stock": 10
+  },
+  {
+   "id": "muesli-500-g",
+   "name": "Muesli 500 g",
+   "hindi": "म्यूसली",
+   "aliases": [
+    "muesli"
+   ],
+   "category": "Atta, Rice & Grains",
+   "price": 240,
+   "unit": "pack",
+   "stock": 4
+  },
+  {
+   "id": "arhar-dal-per-kg",
+   "name": "Arhar Dal (per kg)",
+   "hindi": "अरहर दाल",
+   "aliases": [
+    "arhar",
+    "toor dal",
+    "tuvar",
+    "dal"
+   ],
+   "category": "Dal & Pulses",
+   "price": 158,
+   "unit": "kg",
+   "stock": 70
+  },
+  {
+   "id": "moong-dal-dhuli-per-kg",
+   "name": "Moong Dal Dhuli (per kg)",
+   "hindi": "मूंग दाल",
+   "aliases": [
+    "moong",
+    "mung dal",
+    "dal"
+   ],
+   "category": "Dal & Pulses",
+   "price": 148,
+   "unit": "kg",
+   "stock": 65
+  },
+  {
+   "id": "moong-sabut-per-kg",
+   "name": "Moong Sabut (per kg)",
+   "hindi": "साबुत मूंग",
+   "aliases": [
+    "moong sabut",
+    "green moong"
+   ],
+   "category": "Dal & Pulses",
+   "price": 118,
+   "unit": "kg",
+   "stock": 40
+  },
+  {
+   "id": "chana-dal-per-kg",
+   "name": "Chana Dal (per kg)",
+   "hindi": "चना दाल",
+   "aliases": [
+    "chana dal",
+    "dal"
+   ],
+   "category": "Dal & Pulses",
+   "price": 82,
+   "unit": "kg",
+   "stock": 75
+  },
+  {
+   "id": "kabuli-chana-per-kg",
+   "name": "Kabuli Chana (per kg)",
+   "hindi": "काबुली चना",
+   "aliases": [
+    "kabuli chana",
+    "chole",
+    "white chana"
+   ],
+   "category": "Dal & Pulses",
+   "price": 128,
+   "unit": "kg",
+   "stock": 50
+  },
+  {
+   "id": "kala-chana-per-kg",
+   "name": "Kala Chana (per kg)",
+   "hindi": "काला चना",
+   "aliases": [
+    "kala chana",
+    "chana"
+   ],
+   "category": "Dal & Pulses",
+   "price": 86,
+   "unit": "kg",
+   "stock": 55
+  },
+  {
+   "id": "masoor-dal-per-kg",
+   "name": "Masoor Dal (per kg)",
+   "hindi": "मसूर दाल",
+   "aliases": [
+    "masoor",
+    "red dal",
+    "dal"
+   ],
+   "category": "Dal & Pulses",
+   "price": 112,
+   "unit": "kg",
+   "stock": 60
+  },
+  {
+   "id": "urad-dal-per-kg",
+   "name": "Urad Dal (per kg)",
+   "hindi": "उड़द दाल",
+   "aliases": [
+    "urad",
+    "udad dal"
+   ],
+   "category": "Dal & Pulses",
+   "price": 138,
+   "unit": "kg",
+   "stock": 45
+  },
+  {
+   "id": "rajma-per-kg",
+   "name": "Rajma (per kg)",
+   "hindi": "राजमा",
+   "aliases": [
+    "rajma",
+    "kidney beans"
+   ],
+   "category": "Dal & Pulses",
+   "price": 146,
+   "unit": "kg",
+   "stock": 48
+  },
+  {
+   "id": "lobia-per-kg",
+   "name": "Lobia (per kg)",
+   "hindi": "लोबिया",
+   "aliases": [
+    "lobia",
+    "black eyed peas"
+   ],
+   "category": "Dal & Pulses",
+   "price": 108,
+   "unit": "kg",
+   "stock": 25
+  },
+  {
+   "id": "soya-chunks-500-g",
+   "name": "Soya Chunks 500 g",
+   "hindi": "सोया चंक्स",
+   "aliases": [
+    "soya",
+    "soyabean",
+    "nutrela",
+    "soya chunks"
+   ],
+   "category": "Dal & Pulses",
+   "price": 62,
+   "unit": "pack",
+   "stock": 22
+  },
+  {
+   "id": "matar-dal-per-kg",
+   "name": "Matar Dal (per kg)",
+   "hindi": "मटर दाल",
+   "aliases": [
+    "matar dal",
+    "peas dal"
+   ],
+   "category": "Dal & Pulses",
+   "price": 78,
+   "unit": "kg",
+   "stock": 30
+  },
+  {
+   "id": "mix-dal-per-kg",
+   "name": "Mix Dal (per kg)",
+   "hindi": "मिक्स दाल",
+   "aliases": [
+    "mix dal",
+    "mixed dal",
+    "panchmel"
+   ],
+   "category": "Dal & Pulses",
+   "price": 132,
+   "unit": "kg",
+   "stock": 38
+  },
+  {
+   "id": "daliya-khichdi-mix-per-kg",
+   "name": "Daliya Khichdi Mix (per kg)",
+   "hindi": "खिचड़ी मिक्स",
+   "aliases": [
+    "khichdi mix",
+    "khichdi"
+   ],
+   "category": "Dal & Pulses",
+   "price": 96,
+   "unit": "kg",
+   "stock": 3
+  },
+  {
+   "id": "chana-sattu-500-g",
+   "name": "Chana Sattu 500 g",
+   "hindi": "सत्तू",
+   "aliases": [
+    "sattu",
+    "chana sattu"
+   ],
+   "category": "Dal & Pulses",
+   "price": 85,
+   "unit": "pack",
+   "stock": 16
+  },
+  {
+   "id": "amul-taaza-milk-1-l",
+   "name": "Amul Taaza Milk 1 L",
+   "hindi": "अमूल दूध",
+   "aliases": [
+    "doodh",
+    "milk",
+    "dudh",
+    "amul doodh",
+    "taaza"
+   ],
+   "category": "Dairy & Bread",
+   "price": 66,
+   "unit": "litre",
+   "stock": 48
+  },
+  {
+   "id": "loose-milk-per-litre",
+   "name": "Loose Milk (per litre)",
+   "hindi": "खुला दूध",
+   "aliases": [
+    "milk",
+    "dudh",
+    "khula doodh"
+   ],
+   "category": "Dairy & Bread",
+   "price": 60,
+   "unit": "litre",
+   "stock": 35
+  },
+  {
+   "id": "amul-gold-milk-1-l",
+   "name": "Amul Gold Milk 1 L",
+   "hindi": "अमूल गोल्ड दूध",
+   "aliases": [
+    "amul gold",
+    "full cream doodh",
+    "milk"
+   ],
+   "category": "Dairy & Bread",
+   "price": 78,
+   "unit": "litre",
+   "stock": 26
+  },
+  {
+   "id": "curd-cup-400-g",
+   "name": "Curd Cup 400 g",
+   "hindi": "दही",
+   "aliases": [
+    "dahi",
+    "curd",
+    "yogurt"
+   ],
+   "category": "Dairy & Bread",
+   "price": 35,
+   "unit": "cup",
+   "stock": 30
+  },
+  {
+   "id": "loose-curd-per-kg",
+   "name": "Loose Curd (per kg)",
+   "hindi": "खुला दही",
+   "aliases": [
+    "dahi",
+    "curd",
+    "khula dahi"
+   ],
+   "category": "Dairy & Bread",
+   "price": 70,
+   "unit": "kg",
+   "stock": 12
+  },
+  {
+   "id": "paneer-200-g",
+   "name": "Paneer 200 g",
+   "hindi": "पनीर",
+   "aliases": [
+    "paneer",
+    "cottage cheese"
+   ],
+   "category": "Dairy & Bread",
+   "price": 95,
+   "unit": "pack",
+   "stock": 18
+  },
+  {
+   "id": "amul-butter-100-g",
+   "name": "Amul Butter 100 g",
+   "hindi": "मक्खन",
+   "aliases": [
+    "makkhan",
+    "butter",
+    "amul butter"
+   ],
+   "category": "Dairy & Bread",
+   "price": 58,
+   "unit": "pack",
+   "stock": 24
+  },
+  {
+   "id": "cheese-slices-200-g",
+   "name": "Cheese Slices 200 g",
+   "hindi": "चीज़ स्लाइस",
+   "aliases": [
+    "cheese",
+    "cheese slices",
+    "paneer slice"
+   ],
+   "category": "Dairy & Bread",
+   "price": 139,
+   "unit": "pack",
+   "stock": 11
+  },
+  {
+   "id": "white-bread-400-g",
+   "name": "White Bread 400 g",
+   "hindi": "ब्रेड",
+   "aliases": [
+    "bread",
+    "pav",
+    "double roti"
+   ],
+   "category": "Dairy & Bread",
+   "price": 30,
+   "unit": "pack",
+   "stock": 20
+  },
+  {
+   "id": "brown-bread-400-g",
+   "name": "Brown Bread 400 g",
+   "hindi": "ब्राउन ब्रेड",
+   "aliases": [
+    "brown bread",
+    "bread"
+   ],
+   "category": "Dairy & Bread",
+   "price": 45,
+   "unit": "pack",
+   "stock": 0
+  },
+  {
+   "id": "eggs-tray-of-12",
+   "name": "Eggs (tray of 12)",
+   "hindi": "अंडे",
+   "aliases": [
+    "ande",
+    "anda",
+    "eggs",
+    "egg"
+   ],
+   "category": "Dairy & Bread",
+   "price": 84,
+   "unit": "tray",
+   "stock": 15
+  },
+  {
+   "id": "fresh-cream-200-ml",
+   "name": "Fresh Cream 200 ml",
+   "hindi": "क्रीम",
+   "aliases": [
+    "cream",
+    "malai",
+    "fresh cream"
+   ],
+   "category": "Dairy & Bread",
+   "price": 68,
+   "unit": "pack",
+   "stock": 8
+  },
+  {
+   "id": "lassi-250-ml",
+   "name": "Lassi 250 ml",
+   "hindi": "लस्सी",
+   "aliases": [
+    "lassi"
+   ],
+   "category": "Dairy & Bread",
+   "price": 25,
+   "unit": "pack",
+   "stock": 14
+  },
+  {
+   "id": "chaas-500-ml",
+   "name": "Chaas 500 ml",
+   "hindi": "छाछ",
+   "aliases": [
+    "chaas",
+    "buttermilk",
+    "mattha"
+   ],
+   "category": "Dairy & Bread",
+   "price": 20,
+   "unit": "pack",
+   "stock": 16
+  },
+  {
+   "id": "milk-powder-500-g",
+   "name": "Milk Powder 500 g",
+   "hindi": "मिल्क पाउडर",
+   "aliases": [
+    "milk powder",
+    "doodh powder"
+   ],
+   "category": "Dairy & Bread",
+   "price": 235,
+   "unit": "pack",
+   "stock": 6
+  },
+  {
+   "id": "mustard-oil-per-litre",
+   "name": "Mustard Oil (per litre)",
+   "hindi": "सरसों तेल",
+   "aliases": [
+    "sarso tel",
+    "mustard oil",
+    "tel",
+    "kachi ghani"
+   ],
+   "category": "Oils & Ghee",
+   "price": 182,
+   "unit": "litre",
+   "stock": 42
+  },
+  {
+   "id": "fortune-mustard-oil-1-l",
+   "name": "Fortune Mustard Oil 1 L",
+   "hindi": "फॉर्च्यून सरसों तेल",
+   "aliases": [
+    "fortune tel",
+    "mustard oil bottle"
+   ],
+   "category": "Oils & Ghee",
+   "price": 195,
+   "unit": "bottle",
+   "stock": 13
+  },
+  {
+   "id": "sunflower-oil-per-litre",
+   "name": "Sunflower Oil (per litre)",
+   "hindi": "सूरजमुखी तेल",
+   "aliases": [
+    "sunflower oil",
+    "tel",
+    "refined tel"
+   ],
+   "category": "Oils & Ghee",
+   "price": 148,
+   "unit": "litre",
+   "stock": 38
+  },
+  {
+   "id": "fortune-sunflower-oil-1-l",
+   "name": "Fortune Sunflower Oil 1 L",
+   "hindi": "फॉर्च्यून तेल",
+   "aliases": [
+    "fortune oil",
+    "sunflower oil bottle"
+   ],
+   "category": "Oils & Ghee",
+   "price": 155,
+   "unit": "bottle",
+   "stock": 15
+  },
+  {
+   "id": "groundnut-oil-per-litre",
+   "name": "Groundnut Oil (per litre)",
+   "hindi": "मूंगफली तेल",
+   "aliases": [
+    "moongfali tel",
+    "groundnut oil"
+   ],
+   "category": "Oils & Ghee",
+   "price": 210,
+   "unit": "litre",
+   "stock": 20
+  },
+  {
+   "id": "amul-ghee-1-l",
+   "name": "Amul Ghee 1 L",
+   "hindi": "अमूल घी",
+   "aliases": [
+    "ghee",
+    "amul ghee",
+    "ghi"
+   ],
+   "category": "Oils & Ghee",
+   "price": 650,
+   "unit": "jar",
+   "stock": 10
+  },
+  {
+   "id": "desi-ghee-500-ml",
+   "name": "Desi Ghee 500 ml",
+   "hindi": "देसी घी",
+   "aliases": [
+    "desi ghee",
+    "ghee",
+    "shudh ghee"
+   ],
+   "category": "Oils & Ghee",
+   "price": 345,
+   "unit": "jar",
+   "stock": 7
+  },
+  {
+   "id": "dalda-vanaspati-1-l",
+   "name": "Dalda Vanaspati 1 L",
+   "hindi": "डालडा",
+   "aliases": [
+    "dalda",
+    "vanaspati"
+   ],
+   "category": "Oils & Ghee",
+   "price": 145,
+   "unit": "pack",
+   "stock": 9
+  },
+  {
+   "id": "olive-oil-250-ml",
+   "name": "Olive Oil 250 ml",
+   "hindi": "जैतून तेल",
+   "aliases": [
+    "olive oil",
+    "jaitoon tel"
+   ],
+   "category": "Oils & Ghee",
+   "price": 320,
+   "unit": "bottle",
+   "stock": 3
+  },
+  {
+   "id": "coconut-oil-500-ml",
+   "name": "Coconut Oil 500 ml",
+   "hindi": "नारियल तेल",
+   "aliases": [
+    "nariyal tel",
+    "coconut oil",
+    "parachute"
+   ],
+   "category": "Oils & Ghee",
+   "price": 165,
+   "unit": "bottle",
+   "stock": 12
+  },
+  {
+   "id": "sesame-oil-500-ml",
+   "name": "Sesame Oil 500 ml",
+   "hindi": "तिल तेल",
+   "aliases": [
+    "til tel",
+    "sesame oil",
+    "gingelly"
+   ],
+   "category": "Oils & Ghee",
+   "price": 190,
+   "unit": "bottle",
+   "stock": 5
+  },
+  {
+   "id": "soyabean-oil-per-litre",
+   "name": "Soyabean Oil (per litre)",
+   "hindi": "सोयाबीन तेल",
+   "aliases": [
+    "soyabean oil",
+    "refined tel",
+    "tel"
+   ],
+   "category": "Oils & Ghee",
+   "price": 138,
+   "unit": "litre",
+   "stock": 28
+  },
+  {
+   "id": "rice-bran-oil-1-l",
+   "name": "Rice Bran Oil 1 L",
+   "hindi": "राइस ब्रान तेल",
+   "aliases": [
+    "rice bran oil"
+   ],
+   "category": "Oils & Ghee",
+   "price": 152,
+   "unit": "bottle",
+   "stock": 6
+  },
+  {
+   "id": "ghee-loose-per-kg",
+   "name": "Ghee (loose, per kg)",
+   "hindi": "खुला घी",
+   "aliases": [
+    "ghee",
+    "khula ghee"
+   ],
+   "category": "Oils & Ghee",
+   "price": 620,
+   "unit": "kg",
+   "stock": 9
+  },
+  {
+   "id": "mustard-oil-5-l-jar",
+   "name": "Mustard Oil 5 L Jar",
+   "hindi": "सरसों तेल जार",
+   "aliases": [
+    "sarso tel jar",
+    "mustard oil 5 litre"
+   ],
+   "category": "Oils & Ghee",
+   "price": 890,
+   "unit": "jar",
+   "stock": 4
+  },
+  {
+   "id": "tata-salt-1-kg",
+   "name": "Tata Salt 1 kg",
+   "hindi": "टाटा नमक",
+   "aliases": [
+    "namak",
+    "salt",
+    "tata namak"
+   ],
+   "category": "Spices & Masalas",
+   "price": 28,
+   "unit": "pack",
+   "stock": 40
+  },
+  {
+   "id": "haldi-powder-200-g",
+   "name": "Haldi Powder 200 g",
+   "hindi": "हल्दी",
+   "aliases": [
+    "haldi",
+    "turmeric"
+   ],
+   "category": "Spices & Masalas",
+   "price": 58,
+   "unit": "pack",
+   "stock": 25
+  },
+  {
+   "id": "red-chilli-powder-200-g",
+   "name": "Red Chilli Powder 200 g",
+   "hindi": "लाल मिर्च",
+   "aliases": [
+    "lal mirch",
+    "mirchi powder",
+    "chilli powder"
+   ],
+   "category": "Spices & Masalas",
+   "price": 72,
+   "unit": "pack",
+   "stock": 22
+  },
+  {
+   "id": "dhania-powder-200-g",
+   "name": "Dhania Powder 200 g",
+   "hindi": "धनिया पाउडर",
+   "aliases": [
+    "dhania",
+    "coriander powder"
+   ],
+   "category": "Spices & Masalas",
+   "price": 52,
+   "unit": "pack",
+   "stock": 24
+  },
+  {
+   "id": "garam-masala-100-g",
+   "name": "Garam Masala 100 g",
+   "hindi": "गरम मसाला",
+   "aliases": [
+    "garam masala",
+    "masala"
+   ],
+   "category": "Spices & Masalas",
+   "price": 84,
+   "unit": "pack",
+   "stock": 18
+  },
+  {
+   "id": "jeera-per-100-g",
+   "name": "Jeera (per 100 g)",
+   "hindi": "जीरा",
+   "aliases": [
+    "jeera",
+    "cumin",
+    "jira"
+   ],
+   "category": "Spices & Masalas",
+   "price": 68,
+   "unit": "pack",
+   "stock": 20
+  },
+  {
+   "id": "rai-sarso-dana-100-g",
+   "name": "Rai / Sarso Dana 100 g",
+   "hindi": "राई",
+   "aliases": [
+    "rai",
+    "mustard seeds",
+    "sarso dana"
+   ],
+   "category": "Spices & Masalas",
+   "price": 32,
+   "unit": "pack",
+   "stock": 15
+  },
+  {
+   "id": "kali-mirch-100-g",
+   "name": "Kali Mirch 100 g",
+   "hindi": "काली मिर्च",
+   "aliases": [
+    "kali mirch",
+    "black pepper"
+   ],
+   "category": "Spices & Masalas",
+   "price": 110,
+   "unit": "pack",
+   "stock": 8
+  },
+  {
+   "id": "elaichi-50-g",
+   "name": "Elaichi 50 g",
+   "hindi": "इलायची",
+   "aliases": [
+    "elaichi",
+    "cardamom"
+   ],
+   "category": "Spices & Masalas",
+   "price": 290,
+   "unit": "pack",
+   "stock": 4
+  },
+  {
+   "id": "laung-50-g",
+   "name": "Laung 50 g",
+   "hindi": "लौंग",
+   "aliases": [
+    "laung",
+    "cloves"
+   ],
+   "category": "Spices & Masalas",
+   "price": 160,
+   "unit": "pack",
+   "stock": 5
+  },
+  {
+   "id": "amchur-powder-100-g",
+   "name": "Amchur Powder 100 g",
+   "hindi": "अमचूर",
+   "aliases": [
+    "amchur",
+    "amchoor"
+   ],
+   "category": "Spices & Masalas",
+   "price": 55,
+   "unit": "pack",
+   "stock": 10
+  },
+  {
+   "id": "chaat-masala-100-g",
+   "name": "Chaat Masala 100 g",
+   "hindi": "चाट मसाला",
+   "aliases": [
+    "chaat masala"
+   ],
+   "category": "Spices & Masalas",
+   "price": 62,
+   "unit": "pack",
+   "stock": 14
+  },
+  {
+   "id": "kitchen-king-masala-100-g",
+   "name": "Kitchen King Masala 100 g",
+   "hindi": "किचन किंग",
+   "aliases": [
+    "kitchen king",
+    "sabzi masala"
+   ],
+   "category": "Spices & Masalas",
+   "price": 78,
+   "unit": "pack",
+   "stock": 12
+  },
+  {
+   "id": "biryani-masala-100-g",
+   "name": "Biryani Masala 100 g",
+   "hindi": "बिरयानी मसाला",
+   "aliases": [
+    "biryani masala"
+   ],
+   "category": "Spices & Masalas",
+   "price": 88,
+   "unit": "pack",
+   "stock": 0
+  },
+  {
+   "id": "hing-50-g",
+   "name": "Hing 50 g",
+   "hindi": "हींग",
+   "aliases": [
+    "hing",
+    "asafoetida"
+   ],
+   "category": "Spices & Masalas",
+   "price": 95,
+   "unit": "pack",
+   "stock": 9
+  },
+  {
+   "id": "sugar-loose-per-kg",
+   "name": "Sugar (loose, per kg)",
+   "hindi": "चीनी",
+   "aliases": [
+    "chini",
+    "cheeni",
+    "sugar",
+    "shakkar"
+   ],
+   "category": "Sugar, Tea & Coffee",
+   "price": 45,
+   "unit": "kg",
+   "stock": 120
+  },
+  {
+   "id": "brown-sugar-per-kg",
+   "name": "Brown Sugar (per kg)",
+   "hindi": "ब्राउन शुगर",
+   "aliases": [
+    "brown sugar",
+    "bhuri chini"
+   ],
+   "category": "Sugar, Tea & Coffee",
+   "price": 68,
+   "unit": "kg",
+   "stock": 25
+  },
+  {
+   "id": "gud-jaggery-per-kg",
+   "name": "Gud / Jaggery (per kg)",
+   "hindi": "गुड़",
+   "aliases": [
+    "gud",
+    "gur",
+    "jaggery"
+   ],
+   "category": "Sugar, Tea & Coffee",
+   "price": 62,
+   "unit": "kg",
+   "stock": 45
+  },
+  {
+   "id": "bura-sugar-per-kg",
+   "name": "Bura Sugar (per kg)",
+   "hindi": "बूरा",
+   "aliases": [
+    "bura",
+    "boora",
+    "powdered sugar"
+   ],
+   "category": "Sugar, Tea & Coffee",
+   "price": 58,
+   "unit": "kg",
+   "stock": 30
+  },
+  {
+   "id": "tata-tea-gold-500-g",
+   "name": "Tata Tea Gold 500 g",
+   "hindi": "टाटा चाय",
+   "aliases": [
+    "chai",
+    "tea",
+    "chai patti",
+    "tata tea"
+   ],
+   "category": "Sugar, Tea & Coffee",
+   "price": 265,
+   "unit": "pack",
+   "stock": 16
+  },
+  {
+   "id": "red-label-tea-500-g",
+   "name": "Red Label Tea 500 g",
+   "hindi": "रेड लेबल चाय",
+   "aliases": [
+    "red label",
+    "chai patti",
+    "tea"
+   ],
+   "category": "Sugar, Tea & Coffee",
+   "price": 240,
+   "unit": "pack",
+   "stock": 12
+  },
+  {
+   "id": "loose-tea-per-kg",
+   "name": "Loose Tea (per kg)",
+   "hindi": "खुली चायपत्ती",
+   "aliases": [
+    "chai patti",
+    "loose tea",
+    "chai"
+   ],
+   "category": "Sugar, Tea & Coffee",
+   "price": 380,
+   "unit": "kg",
+   "stock": 18
+  },
+  {
+   "id": "green-tea-25-bags",
+   "name": "Green Tea 25 bags",
+   "hindi": "ग्रीन टी",
+   "aliases": [
+    "green tea"
+   ],
+   "category": "Sugar, Tea & Coffee",
+   "price": 145,
+   "unit": "pack",
+   "stock": 7
+  },
+  {
+   "id": "nescafe-classic-200-g",
+   "name": "Nescafe Classic 200 g",
+   "hindi": "नेस्कैफे",
+   "aliases": [
+    "coffee",
+    "nescafe"
+   ],
+   "category": "Sugar, Tea & Coffee",
+   "price": 355,
+   "unit": "jar",
+   "stock": 6
+  },
+  {
+   "id": "bru-coffee-200-g",
+   "name": "Bru Coffee 200 g",
+   "hindi": "ब्रू कॉफ़ी",
+   "aliases": [
+    "bru",
+    "coffee"
+   ],
+   "category": "Sugar, Tea & Coffee",
+   "price": 310,
+   "unit": "jar",
+   "stock": 5
+  },
+  {
+   "id": "bournvita-500-g",
+   "name": "Bournvita 500 g",
+   "hindi": "बोर्नविटा",
+   "aliases": [
+    "bournvita",
+    "health drink"
+   ],
+   "category": "Sugar, Tea & Coffee",
+   "price": 245,
+   "unit": "pack",
+   "stock": 8
+  },
+  {
+   "id": "horlicks-500-g",
+   "name": "Horlicks 500 g",
+   "hindi": "हॉर्लिक्स",
+   "aliases": [
+    "horlicks"
+   ],
+   "category": "Sugar, Tea & Coffee",
+   "price": 265,
+   "unit": "pack",
+   "stock": 6
+  },
+  {
+   "id": "honey-500-g",
+   "name": "Honey 500 g",
+   "hindi": "शहद",
+   "aliases": [
+    "shahad",
+    "honey",
+    "madhu"
+   ],
+   "category": "Sugar, Tea & Coffee",
+   "price": 199,
+   "unit": "jar",
+   "stock": 9
+  },
+  {
+   "id": "mishri-per-kg",
+   "name": "Mishri (per kg)",
+   "hindi": "मिश्री",
+   "aliases": [
+    "mishri",
+    "dhaga mishri"
+   ],
+   "category": "Sugar, Tea & Coffee",
+   "price": 110,
+   "unit": "kg",
+   "stock": 12
+  },
+  {
+   "id": "icing-sugar-500-g",
+   "name": "Icing Sugar 500 g",
+   "hindi": "आइसिंग शुगर",
+   "aliases": [
+    "icing sugar",
+    "pisi chini"
+   ],
+   "category": "Sugar, Tea & Coffee",
+   "price": 55,
+   "unit": "pack",
+   "stock": 4
+  },
+  {
+   "id": "parle-g-gold-800-g",
+   "name": "Parle-G Gold 800 g",
+   "hindi": "पारले-जी",
+   "aliases": [
+    "parle g",
+    "parle",
+    "biscuit",
+    "glucose biscuit"
+   ],
+   "category": "Snacks & Biscuits",
+   "price": 60,
+   "unit": "pack",
+   "stock": 30
+  },
+  {
+   "id": "good-day-cookies-600-g",
+   "name": "Good Day Cookies 600 g",
+   "hindi": "गुड डे",
+   "aliases": [
+    "good day",
+    "cookies",
+    "biscuit"
+   ],
+   "category": "Snacks & Biscuits",
+   "price": 85,
+   "unit": "pack",
+   "stock": 22
+  },
+  {
+   "id": "marie-gold-300-g",
+   "name": "Marie Gold 300 g",
+   "hindi": "मैरी गोल्ड",
+   "aliases": [
+    "marie",
+    "biscuit"
+   ],
+   "category": "Snacks & Biscuits",
+   "price": 40,
+   "unit": "pack",
+   "stock": 26
+  },
+  {
+   "id": "haldiram-aloo-bhujia-400-g",
+   "name": "Haldiram Aloo Bhujia 400 g",
+   "hindi": "आलू भुजिया",
+   "aliases": [
+    "bhujia",
+    "aloo bhujia",
+    "namkeen",
+    "haldiram"
+   ],
+   "category": "Snacks & Biscuits",
+   "price": 95,
+   "unit": "pack",
+   "stock": 18
+  },
+  {
+   "id": "moong-dal-namkeen-400-g",
+   "name": "Moong Dal Namkeen 400 g",
+   "hindi": "मूंग दाल नमकीन",
+   "aliases": [
+    "namkeen",
+    "moong dal namkeen"
+   ],
+   "category": "Snacks & Biscuits",
+   "price": 89,
+   "unit": "pack",
+   "stock": 15
+  },
+  {
+   "id": "maggi-noodles-pack-of-12",
+   "name": "Maggi Noodles (pack of 12)",
+   "hindi": "मैगी",
+   "aliases": [
+    "maggi",
+    "noodles",
+    "maggi 12 pack",
+    "family pack"
+   ],
+   "category": "Snacks & Biscuits",
+   "price": 168,
+   "unit": "pack",
+   "stock": 20
+  },
+  {
+   "id": "maggi-single-70-g",
+   "name": "Maggi Single 70 g",
+   "hindi": "मैगी सिंगल",
+   "aliases": [
+    "maggi",
+    "noodles",
+    "maggi packet",
+    "single maggi"
+   ],
+   "category": "Snacks & Biscuits",
+   "price": 14,
+   "unit": "pack",
+   "stock": 60
+  },
+  {
+   "id": "pasta-500-g",
+   "name": "Pasta 500 g",
+   "hindi": "पास्ता",
+   "aliases": [
+    "pasta",
+    "penne"
+   ],
+   "category": "Snacks & Biscuits",
+   "price": 85,
+   "unit": "pack",
+   "stock": 13
+  },
+  {
+   "id": "roasted-makhana-100-g",
+   "name": "Roasted Makhana 100 g",
+   "hindi": "मखाना",
+   "aliases": [
+    "makhana",
+    "fox nuts"
+   ],
+   "category": "Snacks & Biscuits",
+   "price": 120,
+   "unit": "pack",
+   "stock": 10
+  },
+  {
+   "id": "kaju-250-g",
+   "name": "Kaju 250 g",
+   "hindi": "काजू",
+   "aliases": [
+    "kaju",
+    "cashew"
+   ],
+   "category": "Snacks & Biscuits",
+   "price": 260,
+   "unit": "pack",
+   "stock": 8
+  },
+  {
+   "id": "badam-250-g",
+   "name": "Badam 250 g",
+   "hindi": "बादाम",
+   "aliases": [
+    "badam",
+    "almond"
+   ],
+   "category": "Snacks & Biscuits",
+   "price": 290,
+   "unit": "pack",
+   "stock": 7
+  },
+  {
+   "id": "kishmish-250-g",
+   "name": "Kishmish 250 g",
+   "hindi": "किशमिश",
+   "aliases": [
+    "kishmish",
+    "raisins"
+   ],
+   "category": "Snacks & Biscuits",
+   "price": 130,
+   "unit": "pack",
+   "stock": 11
+  },
+  {
+   "id": "peanuts-per-kg",
+   "name": "Peanuts (per kg)",
+   "hindi": "मूंगफली",
+   "aliases": [
+    "moongfali",
+    "peanuts",
+    "groundnuts"
+   ],
+   "category": "Snacks & Biscuits",
+   "price": 110,
+   "unit": "kg",
+   "stock": 35
+  },
+  {
+   "id": "chips-lays-assorted",
+   "name": "Chips (Lays, assorted)",
+   "hindi": "चिप्स",
+   "aliases": [
+    "chips",
+    "lays",
+    "wafers"
+   ],
+   "category": "Snacks & Biscuits",
+   "price": 20,
+   "unit": "pack",
+   "stock": 45
+  },
+  {
+   "id": "chocolate-bar-50-g",
+   "name": "Chocolate Bar 50 g",
+   "hindi": "चॉकलेट",
+   "aliases": [
+    "chocolate",
+    "dairy milk",
+    "cadbury"
+   ],
+   "category": "Snacks & Biscuits",
+   "price": 40,
+   "unit": "piece",
+   "stock": 28
+  },
+  {
+   "id": "lux-soap-100-g",
+   "name": "Lux Soap 100 g",
+   "hindi": "साबुन",
+   "aliases": [
+    "sabun",
+    "soap",
+    "lux"
+   ],
+   "category": "Personal Care",
+   "price": 38,
+   "unit": "piece",
+   "stock": 32
+  },
+  {
+   "id": "dove-soap-100-g",
+   "name": "Dove Soap 100 g",
+   "hindi": "डव साबुन",
+   "aliases": [
+    "dove",
+    "soap",
+    "sabun"
+   ],
+   "category": "Personal Care",
+   "price": 48,
+   "unit": "piece",
+   "stock": 20
+  },
+  {
+   "id": "dettol-soap-125-g",
+   "name": "Dettol Soap 125 g",
+   "hindi": "डेटॉल साबुन",
+   "aliases": [
+    "dettol",
+    "soap"
+   ],
+   "category": "Personal Care",
+   "price": 42,
+   "unit": "piece",
+   "stock": 18
+  },
+  {
+   "id": "clinic-plus-shampoo-340-ml",
+   "name": "Clinic Plus Shampoo 340 ml",
+   "hindi": "शैम्पू",
+   "aliases": [
+    "shampoo",
+    "clinic plus"
+   ],
+   "category": "Personal Care",
+   "price": 145,
+   "unit": "bottle",
+   "stock": 12
+  },
+  {
+   "id": "head-shoulders-340-ml",
+   "name": "Head & Shoulders 340 ml",
+   "hindi": "हेड एंड शोल्डर्स",
+   "aliases": [
+    "head shoulders",
+    "shampoo",
+    "dandruff shampoo"
+   ],
+   "category": "Personal Care",
+   "price": 265,
+   "unit": "bottle",
+   "stock": 8
+  },
+  {
+   "id": "colgate-maxfresh-150-g",
+   "name": "Colgate MaxFresh 150 g",
+   "hindi": "कोलगेट",
+   "aliases": [
+    "colgate",
+    "toothpaste",
+    "paste",
+    "manjan"
+   ],
+   "category": "Personal Care",
+   "price": 115,
+   "unit": "pack",
+   "stock": 21
+  },
+  {
+   "id": "toothbrush-soft",
+   "name": "Toothbrush (soft)",
+   "hindi": "टूथब्रश",
+   "aliases": [
+    "toothbrush",
+    "brush"
+   ],
+   "category": "Personal Care",
+   "price": 35,
+   "unit": "piece",
+   "stock": 25
+  },
+  {
+   "id": "parachute-coconut-oil-500-ml",
+   "name": "Parachute Coconut Oil 500 ml",
+   "hindi": "पैराशूट तेल",
+   "aliases": [
+    "parachute",
+    "hair oil",
+    "nariyal tel"
+   ],
+   "category": "Personal Care",
+   "price": 165,
+   "unit": "bottle",
+   "stock": 14
+  },
+  {
+   "id": "navratna-oil-200-ml",
+   "name": "Navratna Oil 200 ml",
+   "hindi": "नवरत्न तेल",
+   "aliases": [
+    "navratna",
+    "thanda tel",
+    "hair oil"
+   ],
+   "category": "Personal Care",
+   "price": 95,
+   "unit": "bottle",
+   "stock": 9
+  },
+  {
+   "id": "fair-lovely-cream-50-g",
+   "name": "Fair & Lovely Cream 50 g",
+   "hindi": "फेयर एंड लवली",
+   "aliases": [
+    "fair lovely",
+    "cream",
+    "glow lovely"
+   ],
+   "category": "Personal Care",
+   "price": 75,
+   "unit": "pack",
+   "stock": 10
+  },
+  {
+   "id": "ponds-powder-100-g",
+   "name": "Ponds Powder 100 g",
+   "hindi": "पॉन्ड्स पाउडर",
+   "aliases": [
+    "ponds",
+    "powder",
+    "talc"
+   ],
+   "category": "Personal Care",
+   "price": 85,
+   "unit": "pack",
+   "stock": 11
+  },
+  {
+   "id": "dettol-handwash-200-ml",
+   "name": "Dettol Handwash 200 ml",
+   "hindi": "हैंडवॉश",
+   "aliases": [
+    "handwash",
+    "dettol handwash"
+   ],
+   "category": "Personal Care",
+   "price": 89,
+   "unit": "bottle",
+   "stock": 13
+  },
+  {
+   "id": "sanitary-pads-pack-of-7",
+   "name": "Sanitary Pads (pack of 7)",
+   "hindi": "सैनिटरी पैड",
+   "aliases": [
+    "pads",
+    "sanitary pads",
+    "whisper"
+   ],
+   "category": "Personal Care",
+   "price": 45,
+   "unit": "pack",
+   "stock": 17
+  },
+  {
+   "id": "shaving-cream-70-g",
+   "name": "Shaving Cream 70 g",
+   "hindi": "शेविंग क्रीम",
+   "aliases": [
+    "shaving cream"
+   ],
+   "category": "Personal Care",
+   "price": 65,
+   "unit": "pack",
+   "stock": 6
+  },
+  {
+   "id": "hair-colour-black",
+   "name": "Hair Colour (black)",
+   "hindi": "हेयर कलर",
+   "aliases": [
+    "hair colour",
+    "hair dye",
+    "mehndi colour"
+   ],
+   "category": "Personal Care",
+   "price": 99,
+   "unit": "pack",
+   "stock": 0
+  },
+  {
+   "id": "surf-excel-1-kg",
+   "name": "Surf Excel 1 kg",
+   "hindi": "सर्फ एक्सेल",
+   "aliases": [
+    "surf",
+    "detergent",
+    "kapde dhone ka powder"
+   ],
+   "category": "Household",
+   "price": 118,
+   "unit": "pack",
+   "stock": 19
+  },
+  {
+   "id": "tide-powder-1-kg",
+   "name": "Tide Powder 1 kg",
+   "hindi": "टाइड",
+   "aliases": [
+    "tide",
+    "detergent"
+   ],
+   "category": "Household",
+   "price": 105,
+   "unit": "pack",
+   "stock": 15
+  },
+  {
+   "id": "rin-bar-pack-of-3",
+   "name": "Rin Bar (pack of 3)",
+   "hindi": "रिन बार",
+   "aliases": [
+    "rin",
+    "sabun bar",
+    "detergent bar"
+   ],
+   "category": "Household",
+   "price": 60,
+   "unit": "pack",
+   "stock": 22
+  },
+  {
+   "id": "vim-gel-500-ml",
+   "name": "Vim Gel 500 ml",
+   "hindi": "विम जेल",
+   "aliases": [
+    "vim",
+    "dish gel",
+    "bartan gel"
+   ],
+   "category": "Household",
+   "price": 99,
+   "unit": "bottle",
+   "stock": 14
+  },
+  {
+   "id": "vim-bar-pack-of-3",
+   "name": "Vim Bar (pack of 3)",
+   "hindi": "विम बार",
+   "aliases": [
+    "vim bar",
+    "bartan sabun"
+   ],
+   "category": "Household",
+   "price": 45,
+   "unit": "pack",
+   "stock": 24
+  },
+  {
+   "id": "harpic-500-ml",
+   "name": "Harpic 500 ml",
+   "hindi": "हार्पिक",
+   "aliases": [
+    "harpic",
+    "toilet cleaner"
+   ],
+   "category": "Household",
+   "price": 88,
+   "unit": "bottle",
+   "stock": 12
+  },
+  {
+   "id": "lizol-500-ml",
+   "name": "Lizol 500 ml",
+   "hindi": "लाइज़ोल",
+   "aliases": [
+    "lizol",
+    "floor cleaner",
+    "pochha cleaner"
+   ],
+   "category": "Household",
+   "price": 98,
+   "unit": "bottle",
+   "stock": 10
+  },
+  {
+   "id": "phenyl-1-l",
+   "name": "Phenyl 1 L",
+   "hindi": "फिनॉयल",
+   "aliases": [
+    "phenyl",
+    "finail"
+   ],
+   "category": "Household",
+   "price": 65,
+   "unit": "bottle",
+   "stock": 9
+  },
+  {
+   "id": "good-knight-refill",
+   "name": "Good Knight Refill",
+   "hindi": "गुड नाइट",
+   "aliases": [
+    "good knight",
+    "mosquito refill",
+    "machhar"
+   ],
+   "category": "Household",
+   "price": 75,
+   "unit": "pack",
+   "stock": 16
+  },
+  {
+   "id": "all-out-refill",
+   "name": "All Out Refill",
+   "hindi": "ऑल आउट",
+   "aliases": [
+    "all out",
+    "mosquito refill"
+   ],
+   "category": "Household",
+   "price": 72,
+   "unit": "pack",
+   "stock": 13
+  },
+  {
+   "id": "agarbatti-pack",
+   "name": "Agarbatti (pack)",
+   "hindi": "अगरबत्ती",
+   "aliases": [
+    "agarbatti",
+    "incense",
+    "dhoop"
+   ],
+   "category": "Household",
+   "price": 30,
+   "unit": "pack",
+   "stock": 27
+  },
+  {
+   "id": "matchbox-pack-of-10",
+   "name": "Matchbox (pack of 10)",
+   "hindi": "माचिस",
+   "aliases": [
+    "machis",
+    "matchbox",
+    "diya salai"
+   ],
+   "category": "Household",
+   "price": 20,
+   "unit": "pack",
+   "stock": 30
+  },
+  {
+   "id": "scrub-pad-pack-of-3",
+   "name": "Scrub Pad (pack of 3)",
+   "hindi": "स्क्रब पैड",
+   "aliases": [
+    "scrub",
+    "scotch brite",
+    "bartan scrub"
+   ],
+   "category": "Household",
+   "price": 35,
+   "unit": "pack",
+   "stock": 21
+  },
+  {
+   "id": "garbage-bags-pack-of-30",
+   "name": "Garbage Bags (pack of 30)",
+   "hindi": "गार्बेज बैग",
+   "aliases": [
+    "garbage bags",
+    "kachra bag",
+    "dustbin bag"
+   ],
+   "category": "Household",
+   "price": 79,
+   "unit": "pack",
+   "stock": 11
+  },
+  {
+   "id": "room-freshener-270-ml",
+   "name": "Room Freshener 270 ml",
+   "hindi": "रूम फ्रेशनर",
+   "aliases": [
+    "room freshener",
+    "odonil spray"
+   ],
+   "category": "Household",
+   "price": 145,
+   "unit": "bottle",
+   "stock": 4
+  }
+ ]
+}
