@@ -2,14 +2,18 @@
 
 - **Workflow:** a small kirana shop's order-taking. Today the owner answers
   WhatsApp messages himself, all day, in between customers at the counter.
-- **Input:** a customer's typed chat message in Hinglish (roman letters), the
-  way they actually write — item, quantity and time mixed into one sentence.
+- **Input:** what a customer actually sends — a typed Hinglish message, a voice
+  note (the browser's speech recognition turns it into text), or a pasted list
+  with one item per line — in roman letters or Devanagari.
 - **Action:** the agent matches the message to the shop's 135-item catalogue,
-  checks the stock actually on the shelf, books the order onto the owner's day
-  list — or says honestly why it cannot.
-- **Proof:** DukaanBench-20 — 20 scripted customer conversations, each checked
-  on the right item, the right quantity and the right total (20/20) — plus 41
-  code tests. Run them: `node tests/run-tests.js`.
+  shows its match score, checks the stock actually on the shelf, and books the
+  order onto the owner's day list — or holds it for the owner's approval when
+  it is above ₹500, or says honestly why it cannot book.
+- **Proof:** DukaanBench — the original 20 scripted conversations plus 5
+  new-path cases (voice transcript, pasted lists, a Devanagari order, the
+  ₹500 approval hold), each checked on the right item, the right quantity and
+  the right total (25/25) — plus 67 code tests. Run them:
+  `node tests/run-tests.js`.
 
 Superlinked has permission to republish this project as an example.
 
@@ -47,8 +51,8 @@ static host).
 | File | What it does |
 |---|---|
 | `catalogue.json` | The shop itself: 135 kirana items (English + Hindi names, the words customers use, price, unit, stock). One file, three readers — the chat agent, the bench and the 3D shelf. Regenerate with `node gen-catalogue.js`. |
-| `js/agent.js` | The agent. Term-vector search (TF vectors + cosine similarity) over the catalogue, Hinglish quantity/unit parsing ("ek kilo", "500 ml", "do packet"), stock checks, order booking, honest refusals. Runs in the browser and in Node — same code. |
-| `js/bench.js` | DukaanBench-20: 20 scripted customer conversations with expected outcomes. |
+| `js/agent.js` | The agent. Term-vector search (TF vectors + cosine similarity) over the catalogue, Hinglish quantity/unit parsing ("ek kilo", "500 ml", "do packet"), a Devanagari alias layer (word map + Devanagari digits), pasted-list parsing, match confidence on every reply, stock checks, order booking, the ₹500 owner-approval gate, an outgoing rules check on every reply that carries an order, honest refusals. Runs in the browser and in Node — same code. |
+| `js/bench.js` | DukaanBench: the original 20 scripted customer conversations, plus 5 extended cases for the new input paths. |
 | `js/scene.js` | The 3D shelf (Three.js r160, vendored in `vendor/`). One box per catalogue item; height and colour show live stock. Booking in the chat shrinks the box. |
 | `js/app.js` | Page wiring: chat, the owner's order list (localStorage), the bench runner, the product card. |
 | `superlinked_pipeline.py` | The older companion: embeds the same catalogue into a vector index with Superlinked's **legacy framework** and answers the same queries. `pip install superlinked`, then run it. Note: the legacy framework is **not SIE** — Superlinked has deprecated it in favour of SIE. |
@@ -83,12 +87,24 @@ static host).
 - The agent never invents a product, a price or stock. If an item is
   finished, it says so and offers the closest in-stock alternative. If the
   shop does not sell it, it says that too.
+- **Approval gate:** an order above ₹500 is not booked. It waits in the
+  owner's list (stock untouched) until the owner taps Approve; Reject
+  discards it. The rule is printed on the page where the customer can see it.
+- **Outgoing check:** before a reply that carries an order goes out, a rules
+  check verifies that every priced line exists in the catalogue at the
+  catalogue price, that amounts and the total add up, and that nothing is
+  promised beyond the shelf. It is a rules check on the outgoing text —
+  honestly labelled as such on the page — not a guard model.
+- **Voice** is the browser's speech recognition (Chrome, in practice), not a
+  model in this repo; its transcript is then handled by the same in-page code
+  as typing. Devanagari works through a word-level alias map built from the
+  catalogue's own Hindi names — words outside the map can still miss.
 
 ## Tests
 
 ```bash
-node tests/run-tests.js     # 41 checks + DukaanBench-20
+node tests/run-tests.js     # 67 checks + DukaanBench (20 core + 5 extended)
 ```
 
-Current state: **41/41 tests pass, DukaanBench-20 scores 20/20**, browser QA
-17/17 (see `QA.md`).
+Current state: **67/67 tests pass, DukaanBench scores 25/25 (20/20 core +
+5/5 extended)**, browser QA 17/17 (see `QA.md`).

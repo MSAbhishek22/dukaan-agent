@@ -99,5 +99,65 @@
     return { results, passed, total: CASES.length };
   }
 
-  return { CASES, runBench };
+  /* ------------------------------------------------------------------ *
+   * Extended cases — the new input paths added for the Infer-a-Thon
+   * brief (voice transcripts, pasted lists, Devanagari, the approval
+   * gate). The original 20 above stay untouched; these run alongside.
+   * A voice note reaches the agent as transcript text, so case 21 is a
+   * transcript — it goes through exactly the code a typed message does.
+   * ------------------------------------------------------------------ */
+  const EXTENDED_CASES = [
+    { id: 21, name: 'Voice-note transcript (spoken Hinglish, as transcribed)',
+      turns: ['bhaiya do kilo atta book kar do kal subah'],
+      expect: { type: 'booked', itemId: 'atta-loose-per-kg', qty: 2, total: 84, when: 'tomorrow morning' } },
+    { id: 22, name: 'Pasted WhatsApp list (one item per line)',
+      turns: ['2 kg atta\n1 litre doodh\n1 kg chini'],
+      expect: { type: 'booked', lines: 3, total: 195 } },
+    { id: 23, name: 'Devanagari order (with Devanagari digits)',
+      turns: ['२ किलो आटा बुक करो'],
+      expect: { type: 'booked', itemId: 'atta-loose-per-kg', qty: 2, total: 84 } },
+    { id: 24, name: 'Over-threshold order held for owner approval (₹890 > ₹500)',
+      turns: ['2 bag aashirvaad atta book karo'],
+      expect: { type: 'approval', held: true, stockId: 'aashirvaad-atta-10-kg' } },
+    { id: 25, name: 'Pasted list with one line the shop does not sell',
+      turns: ['1 kg chini\n2 packet maggi\n1 kg pizza base'],
+      expect: { type: 'booked', lines: 2, total: 73, unmatched: 1 } },
+  ];
+
+  function checkExtended(caseDef, result, agent, items) {
+    const problems = check(caseDef, result); // shared type/item/total/lines checks
+    const e = caseDef.expect;
+    if (e.held) {
+      if (!result.heldOrder) problems.push('no held order was created');
+      if (agent.orders.length !== 0) problems.push(`held order leaked into booked orders (${agent.orders.length})`);
+      if (result.heldOrder && result.heldOrder.total <= 500) {
+        problems.push(`held order total ₹${result.heldOrder.total} is not above the ₹500 threshold`);
+      }
+      if (e.stockId) {
+        const cat = items.find(i => i.id === e.stockId);
+        if (agent.stockOf(e.stockId) !== cat.stock) {
+          problems.push(`stock moved while held: ${agent.stockOf(e.stockId)} != ${cat.stock}`);
+        }
+      }
+    }
+    if (e.unmatched !== undefined) {
+      const got = result.listInfo ? result.listInfo.unmatched.length : 0;
+      if (got !== e.unmatched) problems.push(`unmatched lines: got ${got}, want ${e.unmatched}`);
+    }
+    return problems;
+  }
+
+  function runExtended(createAgent, items) {
+    const results = EXTENDED_CASES.map(c => {
+      const agent = createAgent(JSON.parse(JSON.stringify(items)));
+      let last = null;
+      for (const turn of c.turns) last = agent.handle(turn);
+      const problems = checkExtended(c, last, agent, items);
+      return { id: c.id, name: c.name, turns: c.turns, pass: problems.length === 0, problems, reply: last && last.reply };
+    });
+    const passed = results.filter(r => r.pass).length;
+    return { results, passed, total: EXTENDED_CASES.length };
+  }
+
+  return { CASES, runBench, EXTENDED_CASES, runExtended };
 });

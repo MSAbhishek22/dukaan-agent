@@ -52,8 +52,10 @@
       </div>
 
       <p class="honest-note"><strong>What runs where:</strong> the search and the booking on this
-      page run in your browser, on the shop's catalogue file (135 items). There is no server and no
-      model call behind this demo. The same catalogue also feeds a Superlinked pipeline
+      page run in your browser, on the shop's catalogue file (135 items). Voice input is the one
+      exception: the <em>Boliye</em> button uses your browser's own speech recognition, and the
+      transcript it produces is then handled by the same in-page code as typing. There is no
+      server and no model call behind this demo. The same catalogue also feeds a Superlinked pipeline
       (<em>superlinked_pipeline.py</em>, in the repo) that embeds every item into a vector index for
       the production version — that script runs offline in Python; it does not run on this page.
       SIE, which the Infer-a-Thon brief requires, has been run against this catalogue in the
@@ -76,10 +78,14 @@
         <button class="chip" data-q="sabse sasta chawal kaun sa hai?">sabse sasta chawal kaun sa hai?</button>
       </div>
       <form class="chat-form" id="chatForm">
-        <input id="chatInput" type="text" autocomplete="off"
-          placeholder="Type like a customer… e.g. 1 kg chini chahiye">
+        <textarea id="chatInput" rows="2" autocomplete="off"
+          placeholder="Type, boliye, ya poori list paste kijiye… e.g. 1 kg chini chahiye"></textarea>
+        <button id="micBtn" type="button" title="Bol kar order dijiye — voice input (browser speech recognition)">Boliye</button>
         <button id="chatSend" type="submit">Send</button>
       </form>
+      <p class="chat-rule">Three ways in: type it, say it (<em>Boliye</em>), or paste the whole list —
+      one item per line. Roman ya Devanagari, dono chalega. Har match ke saath uska score dikhta hai.
+      <strong>₹500 se upar ka order malik ki approval ke bina book nahi hota.</strong></p>
     </div>
   </section>
 
@@ -125,23 +131,33 @@
       <div id="ordersEmpty" class="orders-empty">No orders yet. Book one in the chat above — try
         <em>"1 kg chini chahiye"</em>.</div>
       <ul class="orders-list" id="ordersList"></ul>
+      <div class="held-wrap" id="heldWrap" hidden>
+        <h3>Waiting for the owner's approval</h3>
+        <p class="held-note">The rule, printed here as the customer sees it: an order above
+        <strong>₹500</strong> does not book on its own. It waits here — stock untouched — until
+        the owner approves it. Try it in the chat: <em>"2 bag aashirvaad atta book karo"</em> (₹890).</p>
+        <ul class="orders-list" id="heldList"></ul>
+      </div>
       <div class="orders-foot">
         <div class="orders-total">Day total: <strong id="ordersTotal">₹0</strong></div>
         <button class="orders-clear" id="ordersClear">Clear the list</button>
       </div>
+      <p class="guard-line" id="guardLine">Outgoing rules check: no replies yet.</p>
     </div>
 
     <div class="bench-panel reveal">
       <div class="section-head">
-        <h2>DukaanBench-20</h2>
+        <h2>DukaanBench-20 + 5 new-path cases</h2>
         <p>Twenty scripted customer conversations — price questions, stock questions, bookings,
-        a cheapest-item question, an item the shop does not sell, and two two-step chats.
+        a cheapest-item question, an item the shop does not sell, and two two-step chats —
+        plus five cases for the new input paths: a voice-note transcript, two pasted lists,
+        a Devanagari order, and an over-₹500 order that must be held for the owner.
         Each case runs on a fresh copy of the catalogue and is checked against the expected
         outcome: right item, right quantity, right total.</p>
       </div>
       <div class="bench-top">
-        <div class="bench-score" id="benchScore">— / 20</div>
-        <button class="bench-run" id="benchRun">Run DukaanBench-20</button>
+        <div class="bench-score" id="benchScore">— / 25</div>
+        <button class="bench-run" id="benchRun">Run the bench (25 cases)</button>
       </div>
       <div class="bench-scroll">
         <table class="bench-table">
@@ -171,14 +187,20 @@
         <h3>2 · It searches the shop's catalogue</h3>
         <p>Each item is turned into a small term vector from its English name, Hindi name and the
         words customers actually use. The message is matched against those vectors by cosine
-        similarity. In the production version, the Superlinked pipeline in this repo does the same
-        job with embeddings and a vector index.</p>
+        similarity — and the score is shown under the reply ("Matched: Tata Salt 1 kg — 78% sure"),
+        not kept hidden. Devanagari words are first turned into their roman forms by an alias
+        layer built from the catalogue's own Hindi names. In the production version, the
+        Superlinked pipeline in this repo does the same job with embeddings and a vector index.</p>
       </div>
       <div class="how-card">
         <h3>3 · It books, or it says no honestly</h3>
         <p>If the stock covers the order, it books it and the shelf count drops. If the item is
         finished, it says so and offers the closest in-stock alternative. If the shop does not sell
-        the item at all, it says that too — it never invents a product or a price.</p>
+        the item at all, it says that too — it never invents a product or a price. Two money rules
+        sit on top: an order above <strong>₹500</strong> waits for the owner's Approve tap before
+        any stock moves, and every reply that carries an order first passes a rules check —
+        each priced line must exist in the catalogue, the totals must add up, and nothing may be
+        promised beyond the shelf. A rules check on the outgoing text, not a guard model.</p>
       </div>
     </div>
   </section>
@@ -216,8 +238,9 @@
       </figure>
       <figure class="walk-plate">
         <img src="walk/05-bench.jpg" alt="The DukaanBench-20 panel after a run, showing 20 out of 20" loading="lazy">
-        <figcaption><strong>Tested before you chat.</strong> DukaanBench-20 runs the same code as
-        this chat, in this browser: twenty scripted customers, twenty passes.</figcaption>
+        <figcaption><strong>Tested before you chat.</strong> DukaanBench runs the same code as
+        this chat, in this browser: scripted customers, each checked on the right item, the
+        right quantity and the right total.</figcaption>
       </figure>
     </div>
   </section>
@@ -232,8 +255,8 @@
       search, quantity parsing, booking and the stock rules.</p>
     </div>
     <div class="stat-grid">
-      <div class="stat-card"><div class="stat-num">20 / 20</div><div class="stat-label">DukaanBench-20 scripted customer conversations pass</div></div>
-      <div class="stat-card"><div class="stat-num">41 / 41</div><div class="stat-label">code tests pass (search, parsing, booking, stock rules)</div></div>
+      <div class="stat-card"><div class="stat-num">25 / 25</div><div class="stat-label">bench conversations pass — the original DukaanBench-20 plus 5 new-path cases (voice transcript, pasted lists, Devanagari order, the ₹500 approval hold)</div></div>
+      <div class="stat-card"><div class="stat-num">67 / 67</div><div class="stat-label">code tests pass (search, parsing, booking, stock rules, Devanagari, pasted lists, the approval gate, the outgoing rules check)</div></div>
       <div class="stat-card"><div class="stat-num">135</div><div class="stat-label">catalogue items on 9 shelves of 15 — one file feeding chat, bench and 3D shelf</div></div>
       <div class="stat-card"><div class="stat-num">3 / 12</div><div class="stat-label">queries where SIE's embeddings pick the same item first as the page agent — SIE run for real against this catalogue, 1 Dec 2026; full output in the repo, meaning in Honest limits</div></div>
     </div>
@@ -252,8 +275,13 @@
       <li><strong>Ask for something finished</strong> — type “brown bread hai kya?” and read an
       honest no, with the closest in-stock alternative offered.</li>
       <li><strong>Ask for something the shop never sold</strong> — “pizza base hai kya?” gets a
-      refusal, not an invented product. Then press <em>Run DukaanBench-20</em> and watch the same
-      code pass its twenty scripted customers.</li>
+      refusal, not an invented product. Then press <em>Run the bench</em> and watch the same
+      code pass its twenty-five scripted customers — including a pasted list, a Devanagari
+      order and an order held back for the owner's approval.</li>
+      <li><strong>Try the other ways in</strong> — paste a list (one item per line), write
+      “२ किलो आटा बुक करो”, or press <em>Boliye</em> and speak. Then try to push an order past
+      ₹500 — “2 bag aashirvaad atta book karo” — and watch it wait in the owner's list for an
+      Approve tap instead of booking.</li>
     </ol>
     <div class="exists-card">
       <h3>What already exists</h3>
@@ -287,20 +315,36 @@
       SIE's multilingual model (bge-m3) is the obvious next test — not yet run. The repo's
       older <em>superlinked_pipeline.py</em>, by the way, is Superlinked's legacy framework,
       not SIE — Superlinked itself has deprecated it.</li>
-      <li><strong>One input format: typed text.</strong> The Infer-a-Thon brief asks for three
-      input formats; this build takes one. There is no voice note, no photo of a handwritten
-      chit, no PDF purchase order — those are the next build's work, not this page's claim.</li>
-      <li><strong>Roman letters only.</strong> Customers must type the way they chat on WhatsApp
-      — Hinglish in roman letters. Devanagari is not understood: “आटा है क्या?” gets a refusal,
-      tested on this build.</li>
-      <li><strong>Stock is the only rule.</strong> An order is held back only when the shelf
-      cannot cover it. There is no credit limit, no customer history, no payment check — a real
-      shop's udhaar rules are not in here.</li>
-      <li><strong>Booking is instant; there is no approval gate.</strong> The owner's list is
-      where he sees the order, not an approve/reject step, and no guard model checks the agent's
-      replies before they are sent — the replies are fixed, tested templates.</li>
-      <li><strong>The match score stays hidden.</strong> The agent computes a confidence for
-      every match, but the chat never shows it. When nothing matches, it does say so instead of
+      <li><strong>Three input formats — with their real edges.</strong> The brief asks for three
+      input formats; this build now takes typed text, voice (the <em>Boliye</em> button, using
+      your browser's speech recognition — in practice that means Chrome, a microphone and an
+      internet connection for the browser's speech service; the transcript then runs through
+      the same matcher as typing), and a pasted list with one item per line. Still not here:
+      a photo of a handwritten chit and a PDF purchase order — those remain the next build's
+      work, not this page's claim.</li>
+      <li><strong>Devanagari works — through an alias layer, not a language model.</strong>
+      “२ किलो आटा बुक करो” now books, and the reply comes back in Devanagari. What makes it
+      work is a word map: the catalogue's own Hindi item words, plus common intent, number and
+      unit words, turned into the roman words the matcher is indexed by. A Devanagari word
+      outside that map can still miss, and no other language or script is covered — Marathi,
+      for one, is not in here.</li>
+      <li><strong>Two rules now hold orders back — stock, and the ₹500 approval.</strong> An
+      order is held when the shelf cannot cover it, and any order above ₹500 waits in the
+      owner's list for his Approve tap before stock moves (Reject discards it; the stock never
+      moved). What is still not here: a credit limit, customer history, a payment check — a
+      real shop's udhaar rules are not in this build.</li>
+      <li><strong>The outgoing check is a rules check, not a guard model.</strong> Before a
+      reply goes out, fixed rules inspect it: every priced line must exist in the catalogue at
+      the catalogue price, line amounts and the total must add up, and nothing may be promised
+      beyond the shelf. It is the same check the test suite attacks with deliberately broken
+      orders (a ghost item, a wrong total, a 500 kg promise against 120 kg of stock — all
+      caught). It does not read tone or meaning; a guard model would, and there is none here.
+      The replies themselves are still fixed, tested templates.</li>
+      <li><strong>The match score is shown — and it is a similarity, not a probability.</strong>
+      Every matched line in the chat now carries its score (“Matched: Tata Salt 1 kg — 78%
+      sure”). The number is the cosine similarity between the message and the item's term
+      vector, before ranking bonuses — a plain measure of word overlap, not a model's
+      calibrated confidence. When nothing matches, the agent still says so instead of
       guessing — try “pizza base hai kya?”.</li>
       <li><strong>The shop is made up.</strong> Sharma General Store does not exist; the prices
       are ones a real Meerut kirana would recognise. Orders live only in this browser

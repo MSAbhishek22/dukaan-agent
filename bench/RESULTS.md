@@ -37,3 +37,25 @@ these are the real outputs of the last run, not hand-written numbers.
 - **#4 Book sugar with "chahiye":** Book ho gaya ji! Order #1: 1 kg Sugar (loose, per kg) — ₹45. Total ₹45. Time: today. Order dukaan ki aaj ki list me lag gaya hai — saaman ready rahega.
 - **#5 Mustard oil price in Hinglish:** Mustard Oil (per litre) (सरसों तेल) ka rate ₹182 per litre hai ji. Stock me 42 litre hai. Book karna ho to quantity bata dijiye.
 - **#6 Haldi availability:** Hai ji. Haldi Powder 200 g (हल्दी) — ₹58 per pack. Stock me 25 pack hai. Book karna ho to quantity bata dijiye.
+
+## Extended cases — the new input paths
+
+Five more scripted conversations for the paths the Infer-a-Thon brief asks for:
+a voice-note transcript, pasted multi-line lists, a Devanagari order, and the
+₹500 owner-approval hold. Same runner, same fresh-catalogue rule.
+
+**Score: 5/5**
+
+| # | Case | Customer says | Result |
+|---|---|---|---|
+| 21 | Voice-note transcript (spoken Hinglish, as transcribed) | "bhaiya do kilo atta book kar do kal subah" | PASS |
+| 22 | Pasted WhatsApp list (one item per line) | "2 kg atta ⏎ 1 litre doodh ⏎ 1 kg chini" | PASS |
+| 23 | Devanagari order (with Devanagari digits) | "२ किलो आटा बुक करो" | PASS |
+| 24 | Over-threshold order held for owner approval (₹890 > ₹500) | "2 bag aashirvaad atta book karo" | PASS |
+| 25 | Pasted list with one line the shop does not sell | "1 kg chini ⏎ 2 packet maggi ⏎ 1 kg pizza base" | PASS |
+
+- **#21 Voice-note transcript (spoken Hinglish, as transcribed):** Book ho gaya ji! Order #1: 2 kg Atta (loose, per kg) — ₹84. Total ₹84. Time: tomorrow morning. Order dukaan ki aaj ki list me lag gaya hai — saaman ready rahega.
+- **#22 Pasted WhatsApp list (one item per line):** Book ho gaya ji! Order #1: 2 kg Atta (loose, per kg) — ₹84; 1 litre Amul Taaza Milk 1 L — ₹66; 1 kg Sugar (loose, per kg) — ₹45. Total ₹195. Time: today. Order dukaan ki aaj ki list me lag gaya hai — saaman ready rahega.
+- **#23 Devanagari order (with Devanagari digits):** बुक हो गया जी! ऑर्डर #1: 2 kg आटा — ₹84। कुल ₹84। समय: आज। ऑर्डर दुकान की आज की सूची में लग गया है — सामान तैयार रहेगा।
+- **#24 Over-threshold order held for owner approval (₹890 > ₹500):** Order #1: 2 bag Aashirvaad Atta 10 kg — ₹890. Total ₹890. Ye ₹500 se upar ka order hai, isliye ye pehle dukaan ke malik ki approval ka intezaar karega. Malik ki list me ye "waiting for approval" me rakha hai — malik Approve karenge, tabhi stock book hoga.
+- **#25 Pasted list with one line the shop does not sell:** Book ho gaya ji! Order #1: 1 kg Sugar (loose, per kg) — ₹45; 2 pack Maggi Single 70 g — ₹28. Total ₹73. Time: today. Order dukaan ki aaj ki list me lag gaya hai — saaman ready rahega. Kuch lines samajh nahi aayi ya dukaan me nahi mili: "1 kg pizza base" — inke liye bata dijiye kya karun?

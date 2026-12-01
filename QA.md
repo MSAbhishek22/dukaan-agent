@@ -73,3 +73,27 @@ verified by eye — all 9 categories visible, boxes correctly proportioned.
   never claimed to run on the page.
 - Real-browser (user's Chrome) first-screen verification happens after the
   parent deploys, per the live-done rule.
+
+## Gap-build drive — 1 Dec 2026 (Infer-a-Thon PS gaps)
+
+Playwright headless Chromium (SwiftShader) against a local HTTP server,
+script `~/workspace/dukaan-gapbuild/drive.py`, screenshots in
+`~/workspace/dukaan-gapbuild/verify/`. **Zero page errors in every context;
+overflowX 0 at 1920×976 (16px and 20px root) and 390×844.**
+
+| Case | Result |
+|---|---|
+| Typed one-sentence order (5 litre doodh, ₹330, match line shown) | PASS |
+| Voice input — SpeechRecognition stubbed (headless Chromium has no mic/speech service); the transcript "2 kg atta book kar do" ran the real send path and booked ₹84 | PASS |
+| Pasted 3-line list booked as one order, ₹195, match lines shown | PASS |
+| Devanagari order "२ किलो आटा बुक करो" booked ₹84; reply + match line in Devanagari | PASS |
+| Messy match "tata namak hai kya?" → Tata Salt 1 kg, "Matched — 78% sure" | PASS |
+| Unclear "pizza base hai kya?" → plain no-match refusal, no guess | PASS |
+| Rule hold-back: ₹890 order held (stock untouched, day total ₹0), held card with Approve/Reject in the owner's list | PASS |
+| Owner Approve → order booked into the day list, stock moved | PASS |
+| Bench run on the page: 25 / 25 | PASS |
+
+Node suite the same day: **67/67 tests, DukaanBench-20 20/20, extended bench 5/5**
+(`node tests/run-tests.js`). The outgoing rules check is unit-tested with
+deliberately broken orders (ghost item, wrong total, wrong line amount,
+over-stock promise — all caught); real conversations leave the guard log empty.
