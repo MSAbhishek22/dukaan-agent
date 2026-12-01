@@ -55,7 +55,9 @@
       page run in your browser, on the shop's catalogue file (135 items). There is no server and no
       model call behind this demo. The same catalogue also feeds a Superlinked pipeline
       (<em>superlinked_pipeline.py</em>, in the repo) that embeds every item into a vector index for
-      the production version — that script runs offline in Python; it does not run on this page.</p>
+      the production version — that script runs offline in Python; it does not run on this page.
+      SIE, which the Infer-a-Thon brief requires, has been run against this catalogue in the
+      repo — this page does not call it; the measured result is under Honest limits below.</p>
     </div>
 
     <div class="chat-panel" id="chatPanel">
@@ -179,6 +181,131 @@
         the item at all, it says that too — it never invents a product or a price.</p>
       </div>
     </div>
+  </section>
+
+  <!-- ============ ONE ORDER, WALKED ============ -->
+  <section class="walk reveal">
+    <div class="section-head">
+      <h2>One order, walked</h2>
+      <p>One real order, followed from the customer's message to the owner's list. Every plate
+      below is a screenshot of this page, driven with real clicks on this exact build — nothing
+      was drawn or staged.</p>
+    </div>
+    <div class="walk-grid">
+      <figure class="walk-plate">
+        <img src="walk/01-one-sentence-order.jpg" alt="Chat panel: the customer writes 'kal subah 5 litre doodh book kar do' and the agent books Order #1 for ₹330" loading="lazy">
+        <figcaption><strong>A whole order in one sentence.</strong> “Kal subah 5 litre doodh book
+        kar do” — the agent pulls out the item, the quantity and the time, and books it:
+        Order #1, 5 litre Amul Taaza Milk, ₹330.</figcaption>
+      </figure>
+      <figure class="walk-plate">
+        <img src="walk/02-owner-list.jpg" alt="The owner's order list showing the booked milk order with the day total" loading="lazy">
+        <figcaption><strong>The owner typed nothing.</strong> The booked order is already on his
+        list, with the day total — the only screen he ever has to open.</figcaption>
+      </figure>
+      <figure class="walk-plate">
+        <img src="walk/03-shelf-counted.jpg" alt="The 3D shelf with the milk item's card open, reading 43 litres on the shelf after the booking" loading="lazy">
+        <figcaption><strong>Counted on the shelf.</strong> After the booking, the milk item's own
+        card reads 43 litres left — the chat, the card and the 3D shelf all read one catalogue,
+        so none of them can lie about stock.</figcaption>
+      </figure>
+      <figure class="walk-plate">
+        <img src="walk/04-honest-no.jpg" alt="Chat panel: the customer asks for brown bread and the agent says it is finished and offers white bread instead" loading="lazy">
+        <figcaption><strong>An honest no.</strong> Brown Bread is finished, so the agent says so —
+        and offers the closest thing the shop does have, instead of inventing stock.</figcaption>
+      </figure>
+      <figure class="walk-plate">
+        <img src="walk/05-bench.jpg" alt="The DukaanBench-20 panel after a run, showing 20 out of 20" loading="lazy">
+        <figcaption><strong>Tested before you chat.</strong> DukaanBench-20 runs the same code as
+        this chat, in this browser: twenty scripted customers, twenty passes.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ COUNTED RESULTS ============ -->
+  <section class="results reveal">
+    <div class="section-head">
+      <h2>Counted results</h2>
+      <p>Counted on 1 December 2026 from this repository's own test suite — not estimated, not
+      rounded up. The method: every bench case runs on a fresh copy of the catalogue and is
+      checked on the right item, the right quantity and the right total; the code tests cover
+      search, quantity parsing, booking and the stock rules.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num">20 / 20</div><div class="stat-label">DukaanBench-20 scripted customer conversations pass</div></div>
+      <div class="stat-card"><div class="stat-num">41 / 41</div><div class="stat-label">code tests pass (search, parsing, booking, stock rules)</div></div>
+      <div class="stat-card"><div class="stat-num">135</div><div class="stat-label">catalogue items on 9 shelves of 15 — one file feeding chat, bench and 3D shelf</div></div>
+      <div class="stat-card"><div class="stat-num">3 / 12</div><div class="stat-label">queries where SIE's embeddings pick the same item first as the page agent — SIE run for real against this catalogue, 1 Dec 2026; full output in the repo, meaning in Honest limits</div></div>
+    </div>
+  </section>
+
+  <!-- ============ JUDGE PATH + WHAT ALREADY EXISTS ============ -->
+  <section class="judge reveal">
+    <div class="section-head">
+      <h2>The judge's path — two minutes, no account</h2>
+    </div>
+    <ol class="judge-steps">
+      <li><strong>Tap the second chip</strong> above the chat box (“kal subah 5 litre doodh book
+      kar do”) and watch a full order get booked in one message.</li>
+      <li><strong>Scroll to the owner's list</strong> — the order is already there with its total.
+      Then look at the shelf: the milk box has shrunk.</li>
+      <li><strong>Ask for something finished</strong> — type “brown bread hai kya?” and read an
+      honest no, with the closest in-stock alternative offered.</li>
+      <li><strong>Ask for something the shop never sold</strong> — “pizza base hai kya?” gets a
+      refusal, not an invented product. Then press <em>Run DukaanBench-20</em> and watch the same
+      code pass its twenty scripted customers.</li>
+    </ol>
+    <div class="exists-card">
+      <h3>What already exists</h3>
+      <p>The closest products are WhatsApp commerce tools for shops (chat storefronts and
+      order-inbox apps) — they assume a person at the desk answering every message, usually in
+      one language, against a menu rather than live shelf stock. Dukaan Agent handles the part
+      they leave to the owner: it takes the order itself, in the customer's Hinglish, checks the
+      stock that is actually on the shelf, and says no — honestly — when the shelf is empty.</p>
+    </div>
+  </section>
+
+  <!-- ============ HONEST LIMITS ============ -->
+  <section class="limits reveal">
+    <div class="section-head">
+      <h2>Honest limits</h2>
+      <p>What this build does not do, said plainly — each one checked against the code, not the
+      brochure.</p>
+    </div>
+    <ul class="limits-list">
+      <li><strong>SIE has been run — and on this shop's Hinglish, it loses to the shop's own
+      words.</strong> The Infer-a-Thon brief makes SIE mandatory, so SIE (the self-hosted
+      open-source server) was run against this exact catalogue on 1 Dec 2026: all 135 items
+      embedded, 12 real customer queries compared with the page agent. Same first pick on
+      only 3 of 12 — the general-purpose embedding model (all-MiniLM-L6-v2) reads romanised
+      Hinglish poorly (“tata namak” never reaches Tata Salt), while the page's term vectors
+      are tuned on the words customers actually use. SIE did win the brief's own kind of
+      case: “Maggi 12 wala box” → the pack of 12, where the page picks the single packet.
+      The full output is in the repo (<em>sie/SIE_RUN_EVIDENCE.md</em>). Two honest
+      remainders: this page still does not call SIE when you chat — the run is repo-level
+      proof, not a live hookup (that step needs SIE Serverless and a console account); and
+      SIE's multilingual model (bge-m3) is the obvious next test — not yet run. The repo's
+      older <em>superlinked_pipeline.py</em>, by the way, is Superlinked's legacy framework,
+      not SIE — Superlinked itself has deprecated it.</li>
+      <li><strong>One input format: typed text.</strong> The Infer-a-Thon brief asks for three
+      input formats; this build takes one. There is no voice note, no photo of a handwritten
+      chit, no PDF purchase order — those are the next build's work, not this page's claim.</li>
+      <li><strong>Roman letters only.</strong> Customers must type the way they chat on WhatsApp
+      — Hinglish in roman letters. Devanagari is not understood: “आटा है क्या?” gets a refusal,
+      tested on this build.</li>
+      <li><strong>Stock is the only rule.</strong> An order is held back only when the shelf
+      cannot cover it. There is no credit limit, no customer history, no payment check — a real
+      shop's udhaar rules are not in here.</li>
+      <li><strong>Booking is instant; there is no approval gate.</strong> The owner's list is
+      where he sees the order, not an approve/reject step, and no guard model checks the agent's
+      replies before they are sent — the replies are fixed, tested templates.</li>
+      <li><strong>The match score stays hidden.</strong> The agent computes a confidence for
+      every match, but the chat never shows it. When nothing matches, it does say so instead of
+      guessing — try “pizza base hai kya?”.</li>
+      <li><strong>The shop is made up.</strong> Sharma General Store does not exist; the prices
+      are ones a real Meerut kirana would recognise. Orders live only in this browser
+      (localStorage) and vanish when you clear it.</li>
+    </ul>
   </section>
 </main>
 

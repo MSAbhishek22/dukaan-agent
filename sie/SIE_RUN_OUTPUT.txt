@@ -1,0 +1,90 @@
+SIE server: http://localhost:8080  model: sentence-transformers/all-MiniLM-L6-v2
+Embedding 135 catalogue items through SIE...
+Got 135 vectors, dim 384.
+Embedding 12 customer queries through SIE...
+
+Customer: "doodh hai kya"
+   SIE -> Kabuli Chana (per kg)  (cosine 0.492, Rs 128, stock 50)
+   SIE -> Kala Chana (per kg)  (cosine 0.474, Rs 86, stock 55)
+   SIE -> Loose Milk (per litre)  (cosine 0.462, Rs 60, stock 35)
+   page agent top-3: Amul Taaza Milk 1 L @ 1.022 | Loose Milk (per litre) @ 0.658 | Milk Powder 500 g @ 0.302
+   top-1 agreement: diff
+
+Customer: "sarso tel ka rate"
+   SIE -> Kala Chana (per kg)  (cosine 0.442, Rs 86, stock 55)
+   SIE -> Moong Sabut (per kg)  (cosine 0.416, Rs 118, stock 40)
+   SIE -> Mustard Oil 5 L Jar  (cosine 0.416, Rs 890, stock 4)
+   page agent top-3: Mustard Oil (per litre) @ 0.883 | Sunflower Oil (per litre) @ 0.722 | Soyabean Oil (per litre) @ 0.722
+   top-1 agreement: diff
+
+Customer: "sabse sasta chawal"
+   SIE -> Tata Tea Gold 500 g  (cosine 0.498, Rs 265, stock 16)
+   SIE -> Basmati Rice (loose, per kg)  (cosine 0.463, Rs 88, stock 140)
+   SIE -> Loose Tea (per kg)  (cosine 0.463, Rs 380, stock 18)
+   page agent top-3: Basmati Rice (loose, per kg) @ 0.895 | Sona Masoori Rice (per kg) @ 0.603 | Brown Rice (per kg) @ 0.332
+   top-1 agreement: diff
+
+Customer: "maggi packet"
+   SIE -> Maggi Single 70 g  (cosine 0.577, Rs 14, stock 60)
+   SIE -> Maggi Noodles (pack of 12)  (cosine 0.523, Rs 168, stock 20)
+   SIE -> Roasted Makhana 100 g  (cosine 0.354, Rs 120, stock 10)
+   page agent top-3: Maggi Single 70 g @ 1.125 | Maggi Noodles (pack of 12) @ 0.912
+   top-1 agreement: SAME
+
+Customer: "kapde dhone ka powder"
+   SIE -> Dhania Powder 200 g  (cosine 0.632, Rs 52, stock 24)
+   SIE -> Surf Excel 1 kg  (cosine 0.605, Rs 118, stock 19)
+   SIE -> Milk Powder 500 g  (cosine 0.571, Rs 235, stock 6)
+   page agent top-3: Surf Excel 1 kg @ 0.879 | Ponds Powder 100 g @ 0.627 | Milk Powder 500 g @ 0.435
+   top-1 agreement: diff
+
+Customer: "Maggi 12 wala box"
+   SIE -> Maggi Noodles (pack of 12)  (cosine 0.520, Rs 168, stock 20)
+   SIE -> Maggi Single 70 g  (cosine 0.475, Rs 14, stock 60)
+   SIE -> Matchbox (pack of 10)  (cosine 0.459, Rs 20, stock 30)
+   page agent top-3: Maggi Single 70 g @ 0.883 | Maggi Noodles (pack of 12) @ 0.733
+   top-1 agreement: diff
+
+Customer: "2 kg atta hai kya?"
+   SIE -> Kabuli Chana (per kg)  (cosine 0.633, Rs 128, stock 50)
+   SIE -> Fortune Atta 5 kg  (cosine 0.623, Rs 228, stock 18)
+   SIE -> Moong Dal Dhuli (per kg)  (cosine 0.606, Rs 148, stock 65)
+   page agent top-3: Atta (loose, per kg) @ 1.109 | Fortune Atta 5 kg @ 0.784 | Aashirvaad Atta 10 kg @ 0.754
+   top-1 agreement: diff
+
+Customer: "ek kilo arhar dal dena"
+   SIE -> Arhar Dal (per kg)  (cosine 0.546, Rs 158, stock 70)
+   SIE -> Chana Dal (per kg)  (cosine 0.492, Rs 82, stock 75)
+   SIE -> Urad Dal (per kg)  (cosine 0.492, Rs 138, stock 45)
+   page agent top-3: Arhar Dal (per kg) @ 1.118 | Chana Dal (per kg) @ 0.873 | Masoor Dal (per kg) @ 0.850
+   top-1 agreement: SAME
+
+Customer: "tata namak hai kya?"
+   SIE -> Kala Chana (per kg)  (cosine 0.534, Rs 86, stock 55)
+   SIE -> Kabuli Chana (per kg)  (cosine 0.513, Rs 128, stock 50)
+   SIE -> Tata Tea Gold 500 g  (cosine 0.512, Rs 265, stock 16)
+   page agent top-3: Tata Salt 1 kg @ 1.083 | Tata Tea Gold 500 g @ 0.261
+   top-1 agreement: diff
+
+Customer: "500 ml sarso tel chahiye"
+   SIE -> Chaas 500 ml  (cosine 0.548, Rs 20, stock 16)
+   SIE -> Harpic 500 ml  (cosine 0.512, Rs 88, stock 12)
+   SIE -> Mustard Oil 5 L Jar  (cosine 0.508, Rs 890, stock 4)
+   page agent top-3: Mustard Oil (per litre) @ 0.883 | Sunflower Oil (per litre) @ 0.722 | Soyabean Oil (per litre) @ 0.722
+   top-1 agreement: diff
+
+Customer: "sabse sasta tel kaun sa hai?"
+   SIE -> Moong Sabut (per kg)  (cosine 0.526, Rs 118, stock 40)
+   SIE -> Kala Chana (per kg)  (cosine 0.511, Rs 86, stock 55)
+   SIE -> Chana Dal (per kg)  (cosine 0.481, Rs 82, stock 75)
+   page agent top-3: Sunflower Oil (per litre) @ 0.896 | Soyabean Oil (per litre) @ 0.896 | Mustard Oil (per litre) @ 0.849
+   top-1 agreement: diff
+
+Customer: "brown bread hai kya?"
+   SIE -> Brown Bread 400 g  (cosine 0.673, Rs 45, stock 0)
+   SIE -> Brown Rice (per kg)  (cosine 0.588, Rs 95, stock 0)
+   SIE -> Kabuli Chana (per kg)  (cosine 0.558, Rs 128, stock 50)
+   page agent top-3: Brown Bread 400 g @ 1.196 | White Bread 400 g @ 0.762 | Brown Sugar (per kg) @ 0.352
+   top-1 agreement: SAME
+
+Top-1 agreement: SIE and the page agent pick the same item on 3/12 queries.
